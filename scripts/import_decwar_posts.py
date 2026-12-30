@@ -94,6 +94,10 @@ ALLOWED_ATTRIBUTES = {
     "title",
     "width",
 }
+SOURCE_URL_PATTERN = re.compile(
+    rf"(?<![\w@])(?:https?://)?(?:www\.)?{re.escape(BLOG_HOST)}(?:/[^\s<]*)?",
+    re.IGNORECASE,
+)
 
 
 class PostPageParser(HTMLParser):
@@ -173,7 +177,9 @@ class PostPageParser(HTMLParser):
 
     def handle_data(self, data: str) -> None:
         if self._capturing_body and not self._skip_depth:
-            self.body_parts.append(escape(data, quote=False))
+            clean_data = SOURCE_URL_PATTERN.sub("", data)
+            if clean_data:
+                self.body_parts.append(escape(clean_data, quote=False))
 
     def _is_source_blog_link(self, href: str) -> bool:
         target = urlsplit(urljoin(self.page_url, href))
@@ -218,6 +224,7 @@ def scrape_post(url: str) -> tuple[str, datetime, str, str]:
 
     published = datetime.fromisoformat(parser.published.replace("Z", "+00:00"))
     body = "".join(parser.body_parts).strip()
+    body = re.sub(r"<p>\s*(?:<span>\s*</span>\s*)*</p>", "", body, flags=re.IGNORECASE)
     path_slug = Path(unquote(urlsplit(page_url).path)).stem
     slug = re.sub(r"[^a-z0-9-]+", "-", path_slug.lower()).strip("-")
     if not slug:
