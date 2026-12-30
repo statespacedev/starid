@@ -1,11 +1,12 @@
 ---
 layout: post
 title: "Texasdeutsch"
+thumbnail: "/assets/images/blog/43b66df85c10a673be1f645e.webp"
 ---
 
 Texasdeutsch connects the history of German in Central Texas with the Linguistics Research Center's pioneering machine-translation work at UT Austin.
 
-![The Humanities Research Center at UT Austin, home to the LRC and DEC-10 in the 1970s](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpZ1TW6vQ-yUsC9CmGj3B8nfOen24DvR3RAf6p0-C9R08-t7wqg8Adi3aSkgSbmHpJcfaU7spHNLSM5yH1niWpzKbKMPaVBusD3oryUuW08q7ivWMI6MEaTbujMtCqcROn4eJlT0GotVhSYGDlUssZneNPOt9y5ys7Tuj3j822HhyRPpWm9ddLy31ZGtI/s1600/image.png)
+![The Humanities Research Center at UT Austin, home to the LRC and DEC-10 in the 1970s](/assets/images/blog/43b66df85c10a673be1f645e.webp)
 
 The Linguistics Research Center was formally established in 1961 under the direction of Winfred Lehmann, a scholar of Germanic and historical Indo-European linguistics, but the center's intellectual and institutional foundations predated its official charter by several years. During the war, Lehmann served in the Army Signal Corps. His experience in intensive language training and military communications gave him an early appreciation for structural linguistics and the idea that language could be analyzed through mechanizable patterns. Recruited to UT in 1949 to grow the primarily undergraduate Germanic Languages program into a leading research center, Lehmann began directing the university's nascent Program in Linguistics in 1953, and investigations into machine translation were underway by 1958. The parallel growth of linguistic theory and computational modeling reflected the idea that mechanized text processing could illuminate both historical and contemporary texts. [1–4]
 
@@ -25,11 +26,11 @@ The LRC's CDC 6600-based systems had fallen into disrepair, and the 1978 revival
 
 Winfield Bennett's survey describes how LRC funding and the METAL project evolved: RADC-supported German-English work began in 1970 under Rolf A. Stachowitz, and the project's name changed from the Linguistics Research System to METALS and then METAL. After that effort ended in 1975, machine-translation research resumed in 1978 with RADC and Siemens support. The report notes UT-led development through 1985 and later collaboration among METAL sites in Europe. [4]
 
-![Schoch building, home of the Germanic Languages department](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnmieN4IYJhP8Rxnz4nwnuUwaa0clKlVCw3cETfALMhhDPJ4vNbbXnhirfKnW38MVjsQsNZTYRUDDaB9vCF-jxKA2Dp9la31gs7nhdGjHdWfnsTIOGNBlxeACDSsSY4wbFGNI2XIWvFEkbkBbHRfhrX_g72vnvZt5fupYlNAOj7DX684-Sp4mGZ8Jk_Ww/s1600/image.png)
+![Schoch building, home of the Germanic Languages department](/assets/images/blog/99b3b5b6479908b6bd47d180.webp)
 
 The picture at the top of the post is a familiar view of the HRC, a home of the LRC and the DEC-10 during the 1970s.
 
-![DEC-10 machine room in HRC, across the hall from the LRC offices](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOO-aD9pvT4YEAs2TpnxU6pmzVvY1fjM0OkFcQqDcAUc3dIqi_2nC-nAsDgD4xhnhUXosV9m22TPUX_W5Xno4idR7ZZPhzoBcQAyqmkQ96pzNrcEdfom1kLaEmLyjDPAO1X6bZhAGoceSoLXfizq2Ew-pR5Qg1xrd_5qIM6mLdC1nP2gD-3gQmx-S6Bl8/s1600/image.png)
+![DEC-10 machine room in HRC, across the hall from the LRC offices](/assets/images/blog/35180fb6b7934992de85ab24.webp)
 
 1. Lehmann, W. P., W. S. Bennett, J. Slocum, H. Smith, S. M. V. Pfluger, and S. A. Eveland. *The METAL System*. Final Technical Report RADC-TR-80-374. Austin: Linguistics Research Center, University of Texas at Austin, January 1981.
 2. Slocum, Jonathan. "A Survey of Machine Translation: Its History, Current Status, and Future Prospects." *Computational Linguistics* 11, no. 1 (January–March 1985): 1–17.

@@ -23,6 +23,8 @@ pairs
 Starpairs
 Makefile
 *log*
+!assets/images/blog/
+!assets/images/blog/*.webp
 
 lang-sentences*
 *ckpt*

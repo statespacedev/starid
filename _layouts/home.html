@@ -17,6 +17,9 @@ layout: default
         {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
         <li>
           <article>
+            {%- if post.thumbnail -%}
+              <img class="post-thumbnail" src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" decoding="async">
+            {%- endif -%}
             <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">
               {{ post.date | date: date_format }}
             </time>
