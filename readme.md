@@ -2,7 +2,7 @@ have moved readme type stuff over into the [project website](https://statespace.
 
 ## Project blogs
 
-This site is one of our blogs. DECWAR is also our blog, published separately at decwarorg.blogspot.com. Treat it as a sibling publication when making decisions about this project's site, content, and publishing. Posts can be imported from their public pages with `scripts/import_decwar_posts.py`; it scrapes page HTML, does not use the Blogger API or feed, and removes links and URLs back to DECWAR.
+This site is one of our blogs. DECWAR is also our blog, published separately at decwarorg.blogspot.com. Treat it as a sibling publication when making decisions about this project's site, content, and publishing. Posts can be imported from their public pages with `scripts/import_decwar_posts.py`; it scrapes page HTML, does not use the Blogger API or feed, removes links and URLs back to DECWAR, and uses the lead paragraph as a homepage excerpt.
 
 ```sh
 python3 scripts/import_decwar_posts.py https://decwarorg.blogspot.com/YYYY/MM/post.html

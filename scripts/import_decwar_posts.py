@@ -106,16 +106,23 @@ class PostPageParser(HTMLParser):
         self.page_url = page_url
         self.title: str | None = None
         self.published: str | None = None
+        self.description: str | None = None
+        self.summary: str | None = None
         self.body_parts: list[str] = []
+        self._summary_parts: list[str] = []
         self._capturing_body = False
+        self._capturing_summary = False
         self._body_depth = 0
         self._anchor_stack: list[bool] = []
         self._skip_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
-        if tag == "meta" and attributes.get("property") == "og:title":
-            self.title = attributes.get("content")
+        if tag == "meta":
+            if attributes.get("property") == "og:title":
+                self.title = attributes.get("content")
+            if attributes.get("property") == "og:description":
+                self.description = attributes.get("content")
         if tag in {"abbr", "time"} and "datePublished" in attributes.get("itemprop", "").split():
             self.published = attributes.get("title") or attributes.get("datetime")
 
@@ -127,6 +134,9 @@ class PostPageParser(HTMLParser):
         if not self._capturing_body:
             return
 
+        if tag == "p" and not self.summary and not self._capturing_summary and not self._skip_depth:
+            self._capturing_summary = True
+            self._summary_parts = []
         if tag not in VOID_ELEMENTS:
             self._body_depth += 1
         if self._skip_depth:
@@ -162,6 +172,11 @@ class PostPageParser(HTMLParser):
                 self._body_depth -= 1
             return
 
+        if tag == "p" and self._capturing_summary:
+            summary = " ".join("".join(self._summary_parts).split())
+            self._capturing_summary = False
+            if summary:
+                self.summary = summary
         if tag == "div" and self._body_depth == 1:
             self._capturing_body = False
             self._body_depth = 0
@@ -179,6 +194,8 @@ class PostPageParser(HTMLParser):
         if self._capturing_body and not self._skip_depth:
             clean_data = SOURCE_URL_PATTERN.sub("", data)
             if clean_data:
+                if self._capturing_summary:
+                    self._summary_parts.append(clean_data)
                 self.body_parts.append(escape(clean_data, quote=False))
 
     def _is_source_blog_link(self, href: str) -> bool:
@@ -202,7 +219,7 @@ class PostPageParser(HTMLParser):
         return f"<{tag}{''.join(safe_attrs)}>"
 
 
-def scrape_post(url: str) -> tuple[str, datetime, str, str]:
+def scrape_post(url: str) -> tuple[str, datetime, str, str, str]:
     parsed_url = urlsplit(url)
     if parsed_url.scheme not in {"http", "https"} or parsed_url.hostname not in SOURCE_HOSTS:
         raise ValueError(f"Expected a public post URL on {BLOG_HOST}: {url}")
@@ -223,16 +240,19 @@ def scrape_post(url: str) -> tuple[str, datetime, str, str]:
         raise ValueError(f"Could not find the title, publication date, and post body at {page_url}")
 
     published = datetime.fromisoformat(parser.published.replace("Z", "+00:00"))
+    summary = " ".join((parser.summary or parser.description or parser.title).split())
+    if len(summary) > 220:
+        summary = f"{summary[:217].rsplit(' ', 1)[0].rstrip(' ,;:')}..."
     body = "".join(parser.body_parts).strip()
     body = re.sub(r"<p>\s*(?:<span>\s*</span>\s*)*</p>", "", body, flags=re.IGNORECASE)
     path_slug = Path(unquote(urlsplit(page_url).path)).stem
     slug = re.sub(r"[^a-z0-9-]+", "-", path_slug.lower()).strip("-")
     if not slug:
         raise ValueError(f"Could not derive a post filename from {page_url}")
-    return parser.title, published, slug, body
+    return parser.title, published, slug, summary, body
 
 
-def render_post(title: str, published: datetime, body: str) -> str:
+def render_post(title: str, published: datetime, summary: str, body: str) -> str:
     front_matter = (
         "---\n"
         "layout: post\n"
@@ -240,7 +260,7 @@ def render_post(title: str, published: datetime, body: str) -> str:
         f"date: {json.dumps(published.isoformat())}\n"
         "---\n\n"
     )
-    return f"{front_matter}{{% raw %}}\n{body}\n{{% endraw %}}\n"
+    return f"{front_matter}{summary}\n\n{{% raw %}}\n{body}\n{{% endraw %}}\n"
 
 
 def main() -> int:
@@ -258,9 +278,9 @@ def main() -> int:
     try:
         posts = []
         for url in args.urls:
-            title, published, slug, body = scrape_post(url)
+            title, published, slug, summary, body = scrape_post(url)
             destination = args.output_dir / f"{published:%Y-%m-%d}-{slug}.md"
-            posts.append((destination, title, published, body))
+            posts.append((destination, title, published, summary, body))
 
         destinations = [post[0] for post in posts]
         if len(set(destinations)) != len(destinations):
@@ -271,12 +291,12 @@ def main() -> int:
 
         if not args.dry_run:
             args.output_dir.mkdir(parents=True, exist_ok=True)
-        for destination, title, published, body in posts:
+        for destination, title, published, summary, body in posts:
             if args.dry_run:
-                print(f"{title} ({published.date()}): {destination}")
+                print(f"{title} ({published.date()}): {destination}\n  Excerpt: {summary}")
             else:
                 destination.write_text(
-                    render_post(title, published, body),
+                    render_post(title, published, summary, body),
                     encoding="utf-8",
                 )
                 print(f"Imported {title}: {destination}")
