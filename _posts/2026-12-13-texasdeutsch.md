@@ -3,9 +3,7 @@ layout: post
 title: "Texasdeutsch"
 ---
 
-Originally published on the DECWAR blog on December 13, 2026.
-
-This post traces the connections between Texas German, UT Austin's Linguistics Research Center, and the machine-translation systems developed on the DEC-10.
+Texasdeutsch connects the history of German in Central Texas with the Linguistics Research Center's pioneering machine-translation work at UT Austin.
 
 ![The Humanities Research Center at UT Austin, home to the LRC and DEC-10 in the 1970s](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpZ1TW6vQ-yUsC9CmGj3B8nfOen24DvR3RAf6p0-C9R08-t7wqg8Adi3aSkgSbmHpJcfaU7spHNLSM5yH1niWpzKbKMPaVBusD3oryUuW08q7ivWMI6MEaTbujMtCqcROn4eJlT0GotVhSYGDlUssZneNPOt9y5ys7Tuj3j822HhyRPpWm9ddLy31ZGtI/s1600/image.png)
 
