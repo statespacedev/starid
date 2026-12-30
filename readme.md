@@ -1,5 +1,15 @@
 have moved readme type stuff over into the [project website](https://statespace.dev/) and/or the [project discussions](https://github.com/statespacedev/starid/discussions)
 
+## Project blogs
+
+This site is one of our blogs. DECWAR is also our blog, published separately at decwarorg.blogspot.com. Treat it as a sibling publication when making decisions about this project's site, content, and publishing. Posts can be imported from their public pages with `scripts/import_decwar_posts.py`; it scrapes page HTML, does not use the Blogger API or feed, and removes links back to DECWAR.
+
+```sh
+python3 scripts/import_decwar_posts.py https://decwarorg.blogspot.com/YYYY/MM/post.html
+```
+
+Add `--dry-run` to inspect a post's title, date, and destination without writing a file.
+
 ## Website development
 
 The site is built with Jekyll and deployed to GitHub Pages by GitHub Actions when changes are pushed to `main`. Pull requests run the same build without deploying.
