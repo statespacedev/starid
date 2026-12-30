@@ -260,7 +260,14 @@ def render_post(title: str, published: datetime, summary: str, body: str) -> str
         f"date: {json.dumps(published.isoformat())}\n"
         "---\n\n"
     )
-    return f"{front_matter}{summary}\n\n{{% raw %}}\n{body}\n{{% endraw %}}\n"
+    return (
+        f"{front_matter}{summary}\n\n"
+        '<div markdown="0">\n'
+        "{% raw %}\n"
+        f"{body}\n"
+        "{% endraw %}\n"
+        "</div>\n"
+    )
 
 
 def main() -> int:
