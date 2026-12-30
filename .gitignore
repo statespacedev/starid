@@ -34,6 +34,7 @@ lang-sentences*
 /build/
 /venv/
 /dist/
+/_site/
 /cmake-build-debug/
 /starid.egg-info/
 /.pytest_cache/
