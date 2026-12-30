@@ -26,6 +26,11 @@ $grey-color-dark: #d1d5db;
   margin-bottom: 1rem;
 }
 
+.post-thumbnail-link {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .post-thumbnail {
   display: block;
   width: min(100%, 20rem);

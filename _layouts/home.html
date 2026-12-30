@@ -18,7 +18,9 @@ layout: default
         <li>
           <article>
             {%- if post.thumbnail -%}
-              <img class="post-thumbnail" src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" decoding="async">
+              <a class="post-thumbnail-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">
+                <img class="post-thumbnail" src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" decoding="async">
+              </a>
             {%- endif -%}
             <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">
               {{ post.date | date: date_format }}
