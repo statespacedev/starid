@@ -1,0 +1,44 @@
+---
+---
+
+$text-color: #e8eaf0;
+$background-color: #111827;
+$brand-color: #8ab4f8;
+$grey-color: #9ca3af;
+$grey-color-light: #374151;
+$grey-color-dark: #d1d5db;
+
+@import "minima";
+
+.home-intro {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+
+.post-list {
+  margin-left: 0;
+}
+
+.post-list > li {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.post-list h2 {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-excerpt > :last-child {
+  margin-bottom: 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}

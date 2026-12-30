@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "inverse on pdp10"
+title: "Inverse on PDP-10"
 ---
 
-example to help discussion around 7090/7094 'make more sense'. this is project inverse. also working on project simplex, in addition to matrix inversion. these two were 'cash cows' for ibm in the fifties and sixties.
+Example to help discussion around 7090/7094 'make more sense'. This is project inverse. Also working on project simplex, in addition to matrix inversion. These two were 'cash cows' for IBM in the fifties and sixties.
 
-got the code in docs/inverse going and it was a big help working on this as well as decwar itself. learning new things in unexpected places and ways! for example, didn't expect to ever fall in love with kermit's scripting capabilities. but yesterday that happened.
+Got the code in docs/inverse going and it was a big help working on this as well as DECWAR itself. Learning new things in unexpected places and ways! For example, didn't expect to ever fall in love with Kermit's scripting capabilities. But yesterday that happened.
 
-all was part of a push to get project inverse running on pdp10, with good workflows over from linux. this code is from an ibm. backus and ibm did fortran for exactly this type of thing, and 7090/7094 was 'a standard'. seems inevitable that this fortran iv code should 'live on' with linux, pdp10, 7090/7094. one reasonable thing to say here is simply, 'thirty-six bits'. and ask, was pdp6/10 an effort to challenge big blue 'directly' in this regard?
+All was part of a push to get project inverse running on PDP-10, with good workflows over from Linux. This code is from an IBM. Backus and IBM did Fortran for exactly this type of thing, and 7090/7094 was 'a standard'. Seems inevitable that this Fortran IV code should 'live on' with Linux, PDP-10, 7090/7094. One reasonable thing to say here is simply, 'thirty-six bits'. And ask, was PDP-6/10 an effort to challenge big blue 'directly' in this regard?
 
     .EXEC INVERSE
     FORTRAN: INVERS

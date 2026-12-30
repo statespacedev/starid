@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "cleve moler"
+title: "Cleve Moler"
 ---
 
-the interview below comes to mind repeatedly. insistently even. it's time to begin directly exploring its message, head on. the exact trigger for this is interesting. it's time to begin coding on project simplex, which is targeting f66 on pdp-10 and ibm 7094. the seemingly natural thing to do is to begin prototyping in python with vectors and matrices represented using numpy. but with a clean sheet of paper situation like this, numpy and python are simply too frustrating and even painful to bear this time, yet again. 
+The interview below comes to mind repeatedly. Insistently even. It's time to begin directly exploring its message, head on. The exact trigger for this is interesting. It's time to begin coding on project simplex, which is targeting F66 on PDP-10 and IBM 7094. The seemingly natural thing to do is to begin prototyping in Python with vectors and matrices represented using NumPy. But with a clean sheet of paper situation like this, NumPy and Python are simply too frustrating and even painful to bear this time, yet again.
 
-it's time to get back to basics and keep things real. this project is about linear algebra the way engineers, fortran, and computers up thru the f66 era do it. a vector is a column of m floats, with row one at the top and row m at the bottom. a matrix is a group of column vectors, with row one at the top and row m at the bottom, and column one at the left and column n at the right. loops and gotos do the job, and do it right. a stack is irrelevant. there's no role for recursion. lists, virtual machines, memory safety, 'computer science' academic generalizations, and 'hacker' esoterica are simply friction, at best.
+It's time to get back to basics and keep things real. This project is about linear algebra the way engineers, Fortran, and computers up thru the F66 era do it. A vector is a column of m floats, with row one at the top and row m at the bottom. A matrix is a group of column vectors, with row one at the top and row m at the bottom, and column one at the left and column n at the right. Loops and gotos do the job, and do it right. A stack is irrelevant. There's no role for recursion. Lists, virtual machines, memory safety, 'computer science' academic generalizations, and 'hacker' esoterica are simply friction, at best.
 
-this all leads back to matlab for project simplex. it was the standard day to day environment for over ten years while doing aerospace engineering. that was ten years ago, and it's a good time to check back in on it after ten years of python. from an initial glance, it's apparently even more popular and established in the engineering world. no surprise at all. it'll be interesting to compare matlab, python, and fortran now, from 'the future'.
+This all leads back to MATLAB for project simplex. It was the standard day to day environment for over ten years while doing aerospace engineering. That was ten years ago, and it's a good time to check back in on it after ten years of Python. From an initial glance, it's apparently even more popular and established in the engineering world. No surprise at all. It'll be interesting to compare MATLAB, Python, and Fortran now, from 'the future'.
 
 -------------------------------------
 An interview with

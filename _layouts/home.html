@@ -1,0 +1,48 @@
+---
+layout: default
+---
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title | escape }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  {%- assign posts = paginator.posts | default: site.posts -%}
+  {%- if posts.size > 0 -%}
+    <h2 class="post-list-heading">{{ page.list_title | default: "Latest posts" | escape }}</h2>
+    <ul class="post-list">
+      {%- for post in posts -%}
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        <li>
+          <article>
+            <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: date_format }}
+            </time>
+            <h2>
+              <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            </h2>
+            <div class="post-excerpt">{{ post.excerpt | markdownify }}</div>
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <p>No posts have been published yet.</p>
+  {%- endif -%}
+
+  {%- if paginator and paginator.total_pages > 1 -%}
+    <nav class="pagination" aria-label="Pagination">
+      {%- if paginator.previous_page -%}
+        <a rel="prev" href="{{ paginator.previous_page_path | relative_url }}">Newer posts</a>
+      {%- endif -%}
+      <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+      {%- if paginator.next_page -%}
+        <a rel="next" href="{{ paginator.next_page_path | relative_url }}">Older posts</a>
+      {%- endif -%}
+    </nav>
+  {%- endif -%}
+
+  <p class="rss-subscribe"><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a></p>
+</div>
