@@ -24,3 +24,5 @@ bundle exec jekyll serve
 Commit the generated `Gemfile.lock` so local and Actions builds use the same dependency versions.
 
 GitHub Pages should use **GitHub Actions** as its publishing source.
+
+The site favicon is the SVG at `assets/favicon.svg`, linked from `_includes/head.html`.
